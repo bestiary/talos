@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: talos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TALOS_DB_NAME:-talos}
+      POSTGRES_USER: ${TALOS_DB_USER:-talos}
+      POSTGRES_PASSWORD: ${TALOS_DB_PASSWORD:-talos_dev_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: UTC
+    ports:
+      - "${TALOS_DB_BIND:-127.0.0.1}:${TALOS_DB_PORT:-5432}:5432"
+    volumes:
+      - ./storage/pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TALOS_DB_USER:-talos} -d ${TALOS_DB_NAME:-talos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  talos-app:
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: talos-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${TALOS_DB_NAME:-talos}
+      SPRING_DATASOURCE_USERNAME: ${TALOS_DB_USER:-talos}
+      SPRING_DATASOURCE_PASSWORD: ${TALOS_DB_PASSWORD:-talos_dev_password}
+      TALOS_STORAGE_DIR: /app/storage
+      TALOS_SECURITY_JWT_SECRET: ${TALOS_SECURITY_JWT_SECRET:-change-me-in-production-talos-lan-secret-key-256bit}
+    ports:
+      - "${TALOS_APP_PORT:-8080}:8080"
+    volumes:
+      - ./storage:/app/storage

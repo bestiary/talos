@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: talos
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/talos}
+    username: ${SPRING_DATASOURCE_USERNAME:talos}
+    password: ${SPRING_DATASOURCE_PASSWORD:talos_dev_password}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 4
+
+  flyway:
+    # Managed per module in isolated schemas by ModularFlywayConfiguration
+    enabled: false
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript,image/svg+xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+talos:
+  storage:
+    root-dir: ${TALOS_STORAGE_DIR:../storage}

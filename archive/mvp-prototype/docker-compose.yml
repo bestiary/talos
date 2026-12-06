@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  talos:
+    build: .
+    container_name: talos-sim
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TALOS_DATA_DIR=/app/data
+      - JAVA_OPTS=-Xms512m -Xmx4g
+    restart: unless-stopped

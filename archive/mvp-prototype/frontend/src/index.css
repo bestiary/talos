@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3d4047 #1e2024;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background: #1b1c1f;
+    color: #e4e5e8;
+  }
+}
+
+.tac-panel {
+  @apply bg-tac-panel rounded-md border border-white/[0.06];
+}
+
+.tac-btn {
+  @apply px-2.5 py-1.5 rounded text-xs font-medium transition-colors bg-tac-panel2 hover:bg-tac-hover text-neutral-200 border border-transparent flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.tac-btn-active {
+  @apply bg-[#43474f] text-white;
+}
+
+.tac-btn-primary {
+  @apply px-3 py-1.5 rounded text-xs font-semibold transition-colors bg-[#d8dade] hover:bg-white text-[#18191c] border border-transparent flex items-center gap-1.5 cursor-pointer disabled:opacity-40;
+}
+
+.tac-btn-danger {
+  @apply px-2.5 py-1.5 rounded text-xs font-medium transition-colors bg-[#3b2c2e] hover:bg-[#4d3538] text-[#e8b4b8] border border-transparent flex items-center gap-1.5 cursor-pointer;
+}
+
+.tac-input {
+  @apply bg-[#1b1c1f] border border-white/[0.08] rounded px-2.5 py-1.5 text-xs text-neutral-100 focus:outline-none focus:border-white/25 w-full;
+}
+
+.tac-label {
+  @apply block text-[11px] font-medium text-neutral-400 mb-1;
+}

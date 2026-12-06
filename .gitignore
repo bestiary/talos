@@ -1,0 +1,37 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Backend (Maven)
+**/target/
+*.log
+
+# Frontend (Vite / Node)
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Reference external repo (already migrated into modules/symbology)
+sidc-picker/
+
+# Local Storage (keep folder structure via .gitkeep)
+storage/pgdata/*
+!storage/pgdata/.gitkeep
+storage/assets/*
+!storage/assets/.gitkeep
+storage/gis-cache/*
+!storage/gis-cache/.gitkeep
+storage/maps/*
+!storage/maps/.gitkeep
+storage/aar/*
+!storage/aar/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
+
+# Local env overrides
+.env

@@ -1,0 +1,15 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: talos-server
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+talos:
+  data-dir: ${TALOS_DATA_DIR:../data}
+  tick-rate-hz: 10
+  aar-snapshot-interval-sec: 2.0

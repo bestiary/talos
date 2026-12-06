@@ -1,0 +1,37 @@
+[ {
+  "id" : "ew-gun",
+  "name" : "Антидронова рушниця",
+  "radiusM" : 320.0,
+  "jamUavControl" : true,
+  "jamGnss" : true,
+  "jamRadioComms" : false,
+  "power" : 0.75,
+  "description" : "Портативний засіб протидії комерційним БПЛА на КПП і патрулях"
+}, {
+  "id" : "ew-bukovel",
+  "name" : "Комплекс РЕБ «Буковель-AD»",
+  "radiusM" : 1450.0,
+  "jamUavControl" : true,
+  "jamGnss" : true,
+  "jamRadioComms" : false,
+  "power" : 0.95,
+  "description" : "Придушення каналів управління БПЛА та супутникової навігації"
+}, {
+  "id" : "ew-trench-dome",
+  "name" : "Окопний купол РЕБ (анти-FPV)",
+  "radiusM" : 420.0,
+  "jamUavControl" : true,
+  "jamGnss" : false,
+  "jamRadioComms" : false,
+  "power" : 0.85,
+  "description" : "Локальний захист техніки або ВОП від FPV-дронів"
+}, {
+  "id" : "ew-zhitel",
+  "name" : "Станція РЕБ зв'язку та GPS",
+  "radiusM" : 1300.0,
+  "jamUavControl" : true,
+  "jamGnss" : true,
+  "jamRadioComms" : true,
+  "power" : 0.9,
+  "description" : "Придушення тактичного радіозв'язку VHF/UHF та GNSS"
+} ]
